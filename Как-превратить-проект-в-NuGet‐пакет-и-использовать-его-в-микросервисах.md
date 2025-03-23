@@ -3,9 +3,6 @@
 ✅ Шаг 1: Сделать Demo.Shared пригодным для упаковки
 Открой Demo.Shared.csproj и добавь следующее:
 
-xml
-Копировать
-Редактировать
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
@@ -22,9 +19,6 @@ xml
 ⚠️ Убедись, что там нет OutputType (Exe, WinExe и т.д.), иначе проект не будет считаться библиотекой.
 
 ✅ Шаг 2: Собрать NuGet-пакет
-bash
-Копировать
-Редактировать
 cd Demo.Shared
 dotnet pack --configuration Release
 После этого появится файл:
@@ -32,18 +26,11 @@ bin/Release/Demo.Shared.1.0.0.nupkg
 
 ✅ Шаг 3: Создать локальный NuGet-репозиторий
 Создай папку для локальных пакетов:
-
-bash
-Копировать
-Редактировать
 mkdir ../nuget-packages
 cp bin/Release/Demo.Shared.1.0.0.nupkg ../nuget-packages/
 И в каждом проекте, где ты хочешь использовать Demo.Shared, добавь в .csproj или через NuGet.config путь:
 
-Вариант 1 — через NuGet.config в корне проекта:
-xml
-Копировать
-Редактировать
+### Вариант 1 — через NuGet.config в корне проекта:
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
   <packageSources>
@@ -51,27 +38,19 @@ xml
     <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
   </packageSources>
 </configuration>
-Вариант 2 — временно указать при установке:
-bash
-Копировать
-Редактировать
+### Вариант 2 — временно указать при установке:
 dotnet add reference ../Demo.Shared/Demo.Shared.csproj
 # или если как пакет:
 dotnet add package Demo.Shared --version 1.0.0 --source ../nuget-packages
 ✅ Шаг 4: Dockerfile — как использовать локальный NuGet-пакет
 В Dockerfile добавь строчку, чтобы Docker увидел твой локальный nuget-packages/:
 
-dockerfile
-Копировать
-Редактировать
+### dockerfile
+
 # Скопируй локальный NuGet-пакет
 COPY ../nuget-packages /root/.nuget/local-packages
 
 # Используй NuGet.config, если он есть
 COPY NuGet.config ./
 И добавь в NuGet.config (если его нет — создай) такую строку:
-
-xml
-Копировать
-Редактировать
 <add key="LocalPackages" value="/root/.nuget/local-packages" />
