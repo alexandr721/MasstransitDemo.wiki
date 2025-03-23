@@ -2,7 +2,7 @@
 
 ✅ Шаг 1: Сделать Demo.Shared пригодным для упаковки
 Открой Demo.Shared.csproj и добавь следующее:
-
+```xml
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
@@ -16,6 +16,7 @@
   </PropertyGroup>
 
 </Project>
+```
 ⚠️ Убедись, что там нет OutputType (Exe, WinExe и т.д.), иначе проект не будет считаться библиотекой.
 
 ✅ Шаг 2: Собрать NuGet-пакет
@@ -31,6 +32,7 @@ cp bin/Release/Demo.Shared.1.0.0.nupkg ../nuget-packages/
 И в каждом проекте, где ты хочешь использовать Demo.Shared, добавь в .csproj или через NuGet.config путь:
 
 ### Вариант 1 — через NuGet.config в корне проекта:
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
   <packageSources>
@@ -38,6 +40,7 @@ cp bin/Release/Demo.Shared.1.0.0.nupkg ../nuget-packages/
     <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
   </packageSources>
 </configuration>
+```
 ### Вариант 2 — временно указать при установке:
 dotnet add reference ../Demo.Shared/Demo.Shared.csproj
 # или если как пакет:
@@ -53,4 +56,6 @@ COPY ../nuget-packages /root/.nuget/local-packages
 # Используй NuGet.config, если он есть
 COPY NuGet.config ./
 И добавь в NuGet.config (если его нет — создай) такую строку:
+```xml
 <add key="LocalPackages" value="/root/.nuget/local-packages" />
+```
