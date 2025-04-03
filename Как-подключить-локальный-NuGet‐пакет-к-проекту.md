@@ -1,5 +1,6 @@
-✅ Способ 1: Через локальную папку (рекомендуемый)
+### ✅ Способ 1: Через локальную папку (рекомендуемый)
 1. 📁 Создай папку, например nuget-packages, и положи туда файл:
+
 ```text
 /your-solution-root/
 ├── nuget-packages/
@@ -27,15 +28,25 @@
 </ItemGroup>
 ```
 4. 🔄 Обнови/восстанови пакеты: Выполни в терминале:
-dotnet restore
-или просто построй проект.
 
-✅ Способ 2: Через команду dotnet nuget add source.
+```bash
+dotnet restore
+```
+```text
+или просто построй проект.
+```
+
+### ✅ Способ 2: Через команду dotnet nuget add source.
+
+```text
 Если не хочешь создавать NuGet.config, можно вручную указать источник:
 dotnet nuget add source ./nuget-packages --name LocalPackages
 Затем просто используй PackageReference как обычно.
-
+```
 ⚠️ Важно
+
+```text
 Путь в NuGet.config может быть относительный или абсолютный.
 Убедись, что версия в .nupkg точно совпадает с тем, что ты указываешь в PackageReference.
+```
 
