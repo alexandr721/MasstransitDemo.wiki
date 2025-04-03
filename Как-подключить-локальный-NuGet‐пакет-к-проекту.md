@@ -19,23 +19,18 @@
   </packageSources>
 </configuration>
 ```
-3. 📦 Укажи зависимость в .csproj:
-### Открой YourProject.csproj и добавь:
+3. 📦 Укажи зависимость в .csproj. Открой YourProject.csproj и добавь:
 
 ```xml
 <ItemGroup>
   <PackageReference Include="SnowPro.Shared" Version="1.0.27" />
 </ItemGroup>
 ```
-4. 🔄 Обнови/восстанови пакеты:
-### Выполни в терминале:
-
+4. 🔄 Обнови/восстанови пакеты: Выполни в терминале:
 dotnet restore
 или просто построй проект.
 
-✅ Способ 2: Через команду dotnet nuget add source
-### Если не хочешь создавать NuGet.config, можно вручную указать источник:
-
+✅ Способ 2: Через команду dotnet nuget add source. Если не хочешь создавать NuGet.config, можно вручную указать источник:
 dotnet nuget add source ./nuget-packages --name LocalPackages
 Затем просто используй PackageReference как обычно.
 
