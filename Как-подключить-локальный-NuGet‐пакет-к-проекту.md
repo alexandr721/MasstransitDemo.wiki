@@ -1,12 +1,12 @@
 ✅ Способ 1: Через локальную папку (рекомендуемый)
 1. 📁 Создай папку, например nuget-packages, и положи туда файл:
-
+```text
 /your-solution-root/
 ├── nuget-packages/
 │   └── SnowPro.Shared.1.0.27.nupkg
 ├── YourProject/
 │   └── YourProject.csproj
-
+```
 2. 🛠 Добавь источник в NuGet.config
 Если у тебя нет NuGet.config — создай его в корне решения. Пример:
 
