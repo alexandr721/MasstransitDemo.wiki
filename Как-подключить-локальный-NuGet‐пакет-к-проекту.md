@@ -2,13 +2,9 @@
 1. 📁 Создай папку, например nuget-packages, и положи туда файл:
 
 /your-solution-root/
-
 ├── nuget-packages/
-
 │   └── SnowPro.Shared.1.0.27.nupkg
-
 ├── YourProject/
-
 │   └── YourProject.csproj
 
 2. 🛠 Добавь источник в NuGet.config
