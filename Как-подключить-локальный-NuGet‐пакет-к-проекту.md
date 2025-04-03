@@ -30,7 +30,8 @@
 dotnet restore
 или просто построй проект.
 
-✅ Способ 2: Через команду dotnet nuget add source. Если не хочешь создавать NuGet.config, можно вручную указать источник:
+✅ Способ 2: Через команду dotnet nuget add source.
+Если не хочешь создавать NuGet.config, можно вручную указать источник:
 dotnet nuget add source ./nuget-packages --name LocalPackages
 Затем просто используй PackageReference как обычно.
 
