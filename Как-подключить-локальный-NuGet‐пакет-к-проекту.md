@@ -9,7 +9,7 @@
 │   └── YourProject.csproj
 
 2. 🛠 Добавь источник в NuGet.config
-### Если у тебя нет NuGet.config — создай его в корне решения. Пример:
+Если у тебя нет NuGet.config — создай его в корне решения. Пример:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
