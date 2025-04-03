@@ -2,9 +2,6 @@
 1. 📁 Помести .nupkg файл
 Создай папку, например nuget-packages, и положи туда файл:
 
-bash
-Copy
-Edit
 /your-solution-root/
 ├── nuget-packages/
 │   └── SnowPro.Shared.1.0.27.nupkg
