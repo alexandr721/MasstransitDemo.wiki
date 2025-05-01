@@ -45,6 +45,7 @@ cp bin/Release/Demo.Shared.1.0.0.nupkg ../nuget-packages/
 dotnet add reference ../Demo.Shared/Demo.Shared.csproj
 ### или если как пакет:
 dotnet add package Demo.Shared --version 1.0.0 --source ../nuget-packages
+
 ✅ Шаг 4: Dockerfile — как использовать локальный NuGet-пакет
 В Dockerfile добавь строчку, чтобы Docker увидел твой локальный nuget-packages/:
 
