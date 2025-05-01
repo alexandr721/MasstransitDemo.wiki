@@ -48,14 +48,14 @@ dotnet add package Demo.Shared --version 1.0.0 --source ../nuget-packages
 
 ✅ Шаг 4: Dockerfile — как использовать локальный NuGet-пакет
 В Dockerfile добавь строчку, чтобы Docker увидел твой локальный nuget-packages/:
-
-### dockerfile
-
-### Скопируй локальный NuGet-пакет
+Скопируй локальный NuGet-пакет
+```code
 COPY ../nuget-packages /root/.nuget/local-packages
-
-### Используй NuGet.config, если он есть
+```
+Используй NuGet.config, если он есть
+```code
 COPY NuGet.config ./
+```
 И добавь в NuGet.config (если его нет — создай) такую строку:
 ```xml
 <add key="LocalPackages" value="/root/.nuget/local-packages" />
